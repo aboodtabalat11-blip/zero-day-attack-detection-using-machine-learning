@@ -1,0 +1,13 @@
+packet_size,protocol,label
+60,TCP,normal
+70,TCP,normal
+120,UDP,normal
+150,ICMP,normal
+1400,TCP,attack
+1600,UDP,attack
+1800,TCP,attack
+2000,ICMP,attack
+300,TCP,normal
+350,UDP,normal
+1700,TCP,attack
+1900,UDP,attack

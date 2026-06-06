@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8ae496b644de00149964aa5d11c0664c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_8ae496b644de00149964aa5d11c0664c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8ae496b644de00149964aa5d11c0664c = L.map(
+                "map_8ae496b644de00149964aa5d11c0664c",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bf6fd7d3aae05573e7f3c9c746684807 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bf6fd7d3aae05573e7f3c9c746684807.addTo(map_8ae496b644de00149964aa5d11c0664c);
+        
+    
+            var marker_c6b41291e4451f1bde20cc083914bfc4 = L.marker(
+                [37.0902, -95.7129],
+                {
+}
+            ).addTo(map_8ae496b644de00149964aa5d11c0664c);
+        
+    
+            var icon_922ea8d4d1a5bdea3210f0e42b014d47 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_58847f97e6b31f7aecf0de974f4bf9a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8c1d5c366b1e567ae604c597da77bb8 = $(`<div id="html_c8c1d5c366b1e567ae604c597da77bb8" style="width: 100.0%; height: 100.0%;">         ATTACK DETECTED          IP: 192.168.1.5         COUNTRY: USA         </div>`)[0];
+                popup_58847f97e6b31f7aecf0de974f4bf9a6.setContent(html_c8c1d5c366b1e567ae604c597da77bb8);
+            
+        
+
+        marker_c6b41291e4451f1bde20cc083914bfc4.bindPopup(popup_58847f97e6b31f7aecf0de974f4bf9a6)
+        ;
+
+        
+    
+    
+                marker_c6b41291e4451f1bde20cc083914bfc4.setIcon(icon_922ea8d4d1a5bdea3210f0e42b014d47);
+            
+    
+            var marker_98f3eaab073eabb5018a18b184d1ef8a = L.marker(
+                [51.1657, 10.4515],
+                {
+}
+            ).addTo(map_8ae496b644de00149964aa5d11c0664c);
+        
+    
+            var icon_4bff6ef92519d0e6c6b2b22041e9ec23 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6629580c70eccd904d2384d2dce8fcf7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cbc970e44abfd91b962a39d85ea96f5c = $(`<div id="html_cbc970e44abfd91b962a39d85ea96f5c" style="width: 100.0%; height: 100.0%;">         ATTACK DETECTED          IP: 10.0.0.7         COUNTRY: Germany         </div>`)[0];
+                popup_6629580c70eccd904d2384d2dce8fcf7.setContent(html_cbc970e44abfd91b962a39d85ea96f5c);
+            
+        
+
+        marker_98f3eaab073eabb5018a18b184d1ef8a.bindPopup(popup_6629580c70eccd904d2384d2dce8fcf7)
+        ;
+
+        
+    
+    
+                marker_98f3eaab073eabb5018a18b184d1ef8a.setIcon(icon_4bff6ef92519d0e6c6b2b22041e9ec23);
+            
+    
+            var marker_021f602de0e5f0b5cb1352ffec181ce7 = L.marker(
+                [61.524, 105.3188],
+                {
+}
+            ).addTo(map_8ae496b644de00149964aa5d11c0664c);
+        
+    
+            var icon_df1d5dffc6940dda8e19332a3a90ebe3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8b85e4037f23e7e37ab66457fb6d9433 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_239009bc0e993924b7cf23b649fb4a01 = $(`<div id="html_239009bc0e993924b7cf23b649fb4a01" style="width: 100.0%; height: 100.0%;">         ATTACK DETECTED          IP: 172.16.0.1         COUNTRY: Russia         </div>`)[0];
+                popup_8b85e4037f23e7e37ab66457fb6d9433.setContent(html_239009bc0e993924b7cf23b649fb4a01);
+            
+        
+
+        marker_021f602de0e5f0b5cb1352ffec181ce7.bindPopup(popup_8b85e4037f23e7e37ab66457fb6d9433)
+        ;
+
+        
+    
+    
+                marker_021f602de0e5f0b5cb1352ffec181ce7.setIcon(icon_df1d5dffc6940dda8e19332a3a90ebe3);
+            
+</script>
+</html>

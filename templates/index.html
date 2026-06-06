@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDS Saif</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        h1{
+            color:#38bdf8;
+            font-size:50px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:20px;
+            border-radius:15px;
+            margin-top:20px;
+        }
+
+        .alert{
+            background:#dc2626;
+            padding:15px;
+            margin-top:10px;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>IDS Saif Dashboard</h1>
+
+    <div class="card">
+
+        <h2>Detected Alerts</h2>
+
+        <div class="alert">
+            DDoS Attack Detected
+        </div>
+
+        <div class="alert">
+            Port Scan Detected
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Attack Statistics</h2>
+
+        <canvas id="attackChart"></canvas>
+
+    </div>
+
+    <script>
+
+        const ctx = document.getElementById('attackChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+
+            data: {
+
+                labels: ['DDoS', 'Brute Force', 'Port Scan'],
+
+                datasets: [{
+
+                    label: 'Number of Attacks',
+
+                    data: [12, 5, 8]
+
+                }]
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

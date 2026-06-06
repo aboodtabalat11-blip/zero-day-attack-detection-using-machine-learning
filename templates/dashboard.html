@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zero Day Attack Detection Using Machine Learning</title>
+
+<script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #020617; color: #f8fafc; padding: 30px; }
+.hero {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    padding: 40px 20px; border-radius: 20px; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 30px;
+    border: 1px solid #334155;
+}
+.hero h1 {
+    font-size: 48px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: #94a3b8; font-size: 18px; font-weight: 500; }
+.top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px; background: #0f172a; padding: 20px 30px;
+    border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.top h3 { color: #cbd5e1; font-weight: 500; }
+.status { color: #22c55e; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+.status::before {
+    content: ''; display: block; width: 12px; height: 12px;
+    background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px; }
+.card {
+    background: linear-gradient(145deg, #0f172a, #1e293b); padding: 25px;
+    border-radius: 16px; text-align: center; border: 1px solid #334155;
+    transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; justify-content: center; min-height: 130px;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(56,189,248,0.2); border-color: #38bdf8; }
+.card h2 { font-size: 36px; color: #f8fafc; margin-bottom: 5px; }
+.card p { color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.table-box {
+    margin-top: 30px; background: #0f172a; padding: 25px;
+    border-radius: 16px; overflow-x: auto; border: 1px solid #1e293b;
+}
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th { background: #1e293b; padding: 15px; color: #94a3b8; text-transform: uppercase; font-size: 13px; text-align: left; }
+th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+td { padding: 15px; border-bottom: 1px solid #1e293b; text-align: left; color: #cbd5e1; }
+tr:hover td { background: rgba(30, 41, 59, 0.5); }
+.bad { color: #ef4444; font-weight: bold; background: rgba(239, 68, 68, 0.1); padding: 4px 8px; border-radius: 6px; }
+.time { color: #38bdf8; }
+.delete {
+    color: #ef4444; font-weight: bold; text-decoration: none;
+    padding: 6px 12px; border: 1px solid #ef4444; border-radius: 6px; transition: 0.2s;
+}
+.delete:hover { background: #ef4444; color: white; }
+.action-btn {
+    padding: 12px 20px; background: #22c55e; color: #020617; font-weight: bold;
+    border-radius: 10px; text-decoration: none; display: inline-block; transition: 0.3s;
+}
+.action-btn:hover { background: #16a34a; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(34,197,94,0.3); }
+</style>
+
+</head>
+
+<body>
+
+<div class="hero">
+
+<h1>🛡️ Zero Day Attack Detection Using Machine Learning </h1>
+
+<p>
+AI Powered Intrusion Detection & Threat Intelligence Platform
+</p>
+
+</div>
+
+<div class="top">
+
+<div>
+
+<h3>User : {{ user }}</h3>
+
+<h3>Role : {{ role }}</h3>
+
+</div>
+
+<div>
+
+<h2 class="status">SYSTEM ONLINE</h2>
+
+</div>
+
+<div>
+
+<h3 id="clock"></h3>
+
+<h4 id="date"></h4>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+
+
+
+
+<div class="card">
+
+<h2 style="
+font-size:18px;
+word-break:break-word;
+">
+{{ common_attack }}
+</h2>
+
+<p>Most Common Attack</p>
+
+</div>    
+
+
+
+<div class="card">
+
+<h2 id="t">{{ total }}</h2>
+
+<p>Total Alerts</p>
+
+</div>
+
+<div class="card">
+
+<h2>{{ today_alerts }}</h2>
+
+<p>Alerts Today</p>
+
+</div>
+
+<div class="card">
+
+<h2 style="
+font-size:18px;
+word-break:break-all;
+">
+{{ dangerous_ip }}
+</h2>
+
+<p>Most Dangerous IP</p>
+
+</div>
+
+<div class="card">
+
+<h2>📄</h2>
+
+<p>
+<a href="/report" style="color:white;text-decoration:none;font-weight:bold;">
+Generate Report
+</a>
+</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="i">{{ ips }}</h2>
+
+<p>Unique IPs</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="tcp">{{ tcp }}</h2>
+
+<p>TCP Traffic</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="udp">{{ udp }}</h2>
+
+<p>UDP Traffic</p>
+
+</div>
+<div class="card" style="border:1px solid #ef4444;">
+<h2 style="color:#ef4444;">
+{{ critical }}
+</h2>
+<p>Critical Attacks</p>
+</div>
+
+<div class="card" style="border:1px solid #f97316;">
+<h2 style="color:#f97316;">
+{{ high }}
+</h2>
+<p>High Attacks</p>
+</div>
+
+<div class="card" style="border:1px solid #eab308;">
+<h2 style="color:#eab308;">
+{{ medium }}
+</h2>
+<p>Medium Attacks</p>
+</div>
+
+<div class="card" style="border:1px solid #22c55e;">
+<h2 style="color:#22c55e;">
+{{ low }}
+</h2>
+<p>Low Attacks</p>
+</div>
+</div>
+
+</form>
+
+</div>
+
+<div style="margin-top:20px;">
+
+<a href="/report" class="action-btn">
+📄 Export PDF Report
+</a>
+
+</div>
+
+<div class="table-box">
+...
+
+<canvas id="chart"></canvas>
+
+</div>
+<div style="
+margin-top:25px;
+background:#0f172a;
+padding:20px;
+border-radius:15px;
+">
+
+<form method="GET" action="/dashboard">
+
+<input
+type="text"
+name="search"
+placeholder="🔍 Search IP or Attack Type"
+value="{{ search }}"
+style="
+padding:12px;
+width:350px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+margin-right:10px;
+">
+
+<select
+name="protocol"
+style="
+padding:12px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+margin-right:10px;
+">
+
+<option value="">All Protocols</option>
+
+<option value="TCP" {% if protocol_filter == 'TCP' %}selected{% endif %}>
+TCP
+</option>
+
+<option value="UDP" {% if protocol_filter == 'UDP' %}selected{% endif %}>
+UDP
+</option>
+
+<option value="ICMP" {% if protocol_filter == 'ICMP' %}selected{% endif %}>
+ICMP
+</option>
+
+</select>
+
+<button
+type="submit"
+style="
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:black;
+font-weight:bold;
+cursor:pointer;
+">
+
+SEARCH
+
+</button>
+
+</form>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Threat</th>
+
+<th>Source IP</th>
+
+<th>Protocol</th>
+
+<th>Packet Size</th>
+
+<th>Attack Time</th>
+
+{% if role == 'admin' %}
+<th>Action</th>
+{% endif %}
+
+</tr>
+
+{% for a in alerts %}
+
+<tr>
+
+<td>{{ a[0] }}</td>
+
+<td class="bad">{{ a[1] }}</td>
+
+<td>{{ a[2] }}</td>
+
+<td>{{ a[4] }}</td>
+
+<td>{{ a[5] }}</td>
+
+<td class="time">{{ a[6] }}</td>
+
+{% if role == 'admin' %}
+<td>
+<a class="delete" href="/delete/{{ a[0] }}">
+Delete
+</a>
+</td>
+{% endif %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById("clock").innerHTML =
+        now.toLocaleTimeString();
+
+    document.getElementById("date").innerHTML =
+        now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+const socket = io();
+
+const ctx = document.getElementById("chart");
+
+let chart = new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: ["TCP", "UDP", "ICMP"],
+        datasets: [{
+            label: "Network Traffic",
+            data: [
+                Number("{{ tcp }}"),
+                Number("{{ udp }}"),
+                Number("{{ icmp }}")
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+socket.on("stats", function(data){
+
+    console.log("DATA RECEIVED:", data);
+    
+    document.getElementById("t").innerHTML = data.total;
+    document.getElementById("i").innerHTML = data.ips;
+    document.getElementById("tcp").innerHTML = data.tcp;
+    document.getElementById("udp").innerHTML = data.udp;
+
+    chart.data.datasets[0].data = [
+        data.tcp,
+        data.udp,
+        data.icmp
+    ];
+
+    chart.update();
+
+});
+
+setInterval(function() {
+    location.reload();
+}, 10000);
+
+</script>
+</body>
+</html>
